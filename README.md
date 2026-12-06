@@ -322,7 +322,7 @@ Either way, it writes a fresh `~/luks-header-<host>-YYYYMMDD.img`. Copy it off t
 | 8 Flatpak | Flatseal, Warehouse, Flatsweep, Edge, TickTick, Joplin, Trayscale, Snapshot, Zoom | LibreOffice/Thunderbird/Calculator/calendar come with Mint |
 | 9 Vendor apps | Brave Origin, RealVNC Viewer (`~/Downloads/VNC-Viewer-*-Linux-x64.deb`) | |
 | 10 Backup tools | restic, borg + borgmatic, Vorta, rclone, partclone, clonezilla | no Timeshift |
-| 11 UFW | deny in / allow out, Warpinator, Syncthing, `tailscale0`, libvirt `virbr0`, gufw | |
+| 11 UFW | deny in / allow out, Warpinator, Syncthing, `tailscale0`, libvirt `virbr0`, gufw | KDE Connect 1714–1764 tcp/udp too, if `kdeconnect` is installed |
 
 **Reboot.** The disk should unlock with no passphrase.
 

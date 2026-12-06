@@ -24,7 +24,7 @@
 #    8. Flatpak apps
 #    9. Brave Origin + RealVNC Viewer
 #   10. Backup tools
-#   11. UFW firewall (deny in / allow out + Warpinator, Syncthing, Tailscale, libvirt)
+#   11. UFW firewall (deny in / allow out + Warpinator, KDE Connect, Syncthing, Tailscale, libvirt)
 #
 # Logs: ~/mint-postinstall.log
 # =============================================================================
@@ -615,6 +615,13 @@ if yesno "Step 11: set up the UFW firewall?" y; then
   sudo ufw allow 42001/tcp comment 'Warpinator auth'
   ok "Warpinator ports open"
 
+  # KDE Connect (phone integration), if it's installed (e.g. with Plasma)
+  if dpkg -s kdeconnect &>/dev/null; then
+    sudo ufw allow 1714:1764/tcp comment 'KDE Connect'
+    sudo ufw allow 1714:1764/udp comment 'KDE Connect'
+    ok "KDE Connect ports 1714-1764 open"
+  fi
+
   if have syncthing; then
     sudo ufw allow 22000/tcp comment 'Syncthing'
     sudo ufw allow 22000/udp comment 'Syncthing'
@@ -671,6 +678,9 @@ if have snapper; then
 fi
 have virsh && chk "libvirtd active"          systemctl is-active libvirtd
 have ufw   && chk "UFW active"               bash -c "sudo ufw status | grep -q 'Status: active'"
+if have ufw && dpkg -s kdeconnect &>/dev/null; then
+  chk "UFW allows KDE Connect"                 bash -c "sudo ufw status | grep -q '1714:1764'"
+fi
 ((FAILS)) && warn "$FAILS check(s) failed; see above and $LOG" || ok "All checks passed"
 
 echo
